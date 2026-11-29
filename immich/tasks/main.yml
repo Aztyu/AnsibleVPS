@@ -1,17 +1,27 @@
 ---
-# tasks file for caddy
+# tasks file for immich
 
-- name: Add Docker repository signature
-  ansible.builtin.apt_key:
-    url: "https://download.docker.com/linux/debian/gpg"
+- name: Add Docker repository
+  ansible.builtin.deb822_repository:
+    name: docker
+    types:
+      - deb
+    uris: https://download.docker.com/linux/debian
+    suites: "{{ ansible_facts['distribution_release'] }}"
+    components:
+      - stable
+    signed_by: https://download.docker.com/linux/debian/gpg
     state: present
 
-- name: Add Docker repository to sources list
-  ansible.builtin.apt_repository:
-    repo:
-      "deb https://download.docker.com/linux/debian
-      bookworm stable"
-    state: present
+# Nettoyage de l'ancien dépôt (apt_key + apt_repository, dépréciés) pour ne pas
+# avoir deux fois les mêmes paquets Docker dans apt
+- name: Remove legacy Docker repository sources list
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/apt/sources.list.d/download_docker_com_linux_debian.list
+    - /etc/apt/sources.list.d/docker.list
 
 # Use an existing mount (e.g. /mnt/HC_Volume_106913471) as the rclone VFS cache dir
 - name: Use existing mount as rclone VFS cache dir if present

@@ -31,7 +31,11 @@
       become: true
 
   tasks:
-    - name: Install only security updates
+    # upgrade: safe installe toutes les mises à jour disponibles (pas seulement
+    # la sécurité) ; les MAJ de sécurité sont déjà gérées quotidiennement par
+    # unattended-upgrades. Cette passe rafraîchit le cache et nettoie les paquets
+    # orphelins après le "Upgrade all apt packages" des pre_tasks.
+    - name: Refresh apt cache and remove orphaned packages
       ansible.builtin.apt:
         upgrade: safe
         update_cache: true
