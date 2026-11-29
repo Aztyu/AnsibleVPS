@@ -34,7 +34,7 @@ Repo root: `C:/Users/cocob/Documents/Dev/AnsibleVPS`
    | `caddy`   | `caddy_version`, `caddy_sablier_plugin_version`, `go_version` |
    | `immich`  | `immich_version` |
    | `jellyfin`| `transmission_version`, `version_jellyfin`, `version_jellyseerr`, `yamtrack_version` |
-   | `utils`   | `autokuma_version`, `mealie_version`, `sablier_version`, `uptime_kuma_version`, `vikunja_version` |
+   | `utils`   | `autokuma_version`, `dozzle_version`, `mealie_version`, `sablier_version`, `uptime_kuma_version`, `vikunja_version` |
 
    There is also an `updates` role (host unattended-upgrades, not an app version) —
    never use it for an app bump.
@@ -70,7 +70,7 @@ Repo root: `C:/Users/cocob/Documents/Dev/AnsibleVPS`
    Subdomains live in `caddy/vars/main.yml` (`services` map): e.g. `photo` → immich,
    `jellyfin`, `status` → uptime-kuma, `mealie`, `track` → yamtrack, `gotify`,
    `backup` → backrest, `dockge`, `todo` → vikunja. Sablier-autostopped services
-   (`mealie`, `fileshare`, `adventure`) may take a few seconds on first request.
+   (`mealie`, `fileshare`) may take a few seconds on first request.
 
 ## Failure handling
 

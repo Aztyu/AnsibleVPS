@@ -27,7 +27,8 @@ version_jellyseerr: v3.5.1
 yamtrack_version: 0.26.3
 
 # utils
-autokuma_version: "2.0.0"
+autokuma_version: "2.1.0-rc.2"
+dozzle_version: v11.5.0
 mealie_version: v3.29.0
 sablier_version: 1.20.0
 uptime_kuma_version: 2.5.8

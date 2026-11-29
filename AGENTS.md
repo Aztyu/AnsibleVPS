@@ -33,6 +33,14 @@ Do not reformat files just to satisfy a linter rule that the repo intentionally 
 
 ## Running the playbook
 
+**Règle : ne jamais exécuter `ansible-playbook` (ni aucune commande qui modifie le VPS)
+sans validation explicite de l'utilisateur.** Présenter d'abord le récapitulatif des
+changements (fichiers modifiés, `git diff`/version bump, tag de rôle prévu) et
+attendre le feu vert. Les commandes en lecture seule (`--syntax-check`, `--check`,
+`docker ps`, `docker logs`, `curl` de diagnostic) restent libres. Détailler aussi
+les actions irréversibles ou à risque (recréation de conteneur, migration de DB,
+rebuild Caddy) pour que la décision soit informée.
+
 ```bash
 # Everything
 ansible-playbook intro_playbook.yml --vault-password-file=password.sh

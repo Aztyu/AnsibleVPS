@@ -62,3 +62,35 @@
   ansible.builtin.file:
     path: "{{ dockge_base_folder }}transmission"
     state: absent
+
+# AdventureLog : service décommissionné, retiré du VPS
+- name: Check if legacy adventure stack directory exists
+  ansible.builtin.stat:
+    path: "{{ dockge_base_folder }}adventure"
+  register: legacy_adventure_stack
+
+- name: Stop and remove legacy adventure stack (containers, réseau, volumes)
+  community.docker.docker_compose_v2:
+    project_src: "{{ dockge_base_folder }}adventure"
+    state: absent
+    remove_volumes: true
+  when: legacy_adventure_stack.stat.exists
+
+- name: Remove legacy adventurelog containers
+  community.docker.docker_container:
+    name: "{{ item }}"
+    state: absent
+  loop:
+    - adventurelog-frontend
+    - adventurelog-backend
+    - adventurelog-db
+
+- name: Remove legacy adventure stack directory
+  ansible.builtin.file:
+    path: "{{ dockge_base_folder }}adventure"
+    state: absent
+
+- name: Remove legacy adventure data directory
+  ansible.builtin.file:
+    path: /mnt/storagebox/adventure
+    state: absent
