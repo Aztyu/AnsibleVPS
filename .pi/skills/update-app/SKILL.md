@@ -33,7 +33,7 @@ Repo root: `C:/Users/cocob/Documents/Dev/AnsibleVPS`
    | `piweb`   | `node_version` |
    | `caddy`   | `caddy_version`, `caddy_sablier_plugin_version`, `go_version` |
    | `immich`  | `immich_version` |
-   | `jellyfin`| `transmission_version`, `version_jellyfin`, `version_jellyseerr`, `yamtrack_version` |
+   | `jellyfin`| `bazarr_version`, `transmission_version`, `version_jellyfin`, `version_jellyseerr`, `yamtrack_version` |
    | `utils`   | `autokuma_version`, `dozzle_version`, `mealie_version`, `sablier_version`, `uptime_kuma_version`, `vikunja_version` |
 
    There is also an `updates` role (host unattended-upgrades, not an app version) —

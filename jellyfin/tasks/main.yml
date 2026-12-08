@@ -227,3 +227,22 @@
 - name: Create and start torrent-stack via docker-compose
   community.docker.docker_compose_v2:
     project_src: "{{ dockge_base_folder }}torrent-stack/"
+
+- name: Create Bazarr directory
+  ansible.builtin.file:
+    path: "{{ dockge_base_folder }}bazarr"
+    state: directory
+    mode: '0755'
+
+- name: Setup Bazarr docker compose
+  become: true
+  ansible.builtin.template:
+    src: bazarr/docker-compose.yml.j2
+    dest: "{{ dockge_base_folder }}bazarr/docker-compose.yml"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Create and start Bazarr via docker-compose
+  community.docker.docker_compose_v2:
+    project_src: "{{ dockge_base_folder }}bazarr"

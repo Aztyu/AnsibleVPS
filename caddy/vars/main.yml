@@ -32,6 +32,8 @@ services:
     port: 7878
   series:
     port: 8989
+  subtitles:
+    port: 6767
   catalog:
     port: 5055
   dockge:

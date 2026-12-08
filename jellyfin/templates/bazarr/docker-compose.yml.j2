@@ -1,0 +1,26 @@
+---
+services:
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:{{ bazarr_version }}
+    container_name: bazarr
+    labels:
+      kuma.bazarr.http.name: "Bazarr"
+      kuma.bazarr.http.url: "https://subtitles.corentinbeal.fr"
+    environment:
+      # Meme uid/gid que Sonarr / Radarr (cloud:media) : Bazarr ecrit les
+      # sous-titres directement a cote des fichiers video.
+      - PUID=1000
+      - PGID=110
+      - TZ=Europe/Paris
+    volumes:
+      - ./config:/config
+      # Chemins identiques a ceux des conteneurs Jellyfin / Transmission,
+      # sinon Bazarr ne retrouve pas les fichiers des bibliotheques Sonarr / Radarr.
+      - /mnt/storagebox/media:/mnt/storagebox/media
+    ports:
+      - 6767:6767
+    # Sonarr et Radarr tournent en systemd sur l'hote (pas en conteneur) :
+    # les joindre depuis Bazarr via http://host.docker.internal:<port>.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    restart: unless-stopped
