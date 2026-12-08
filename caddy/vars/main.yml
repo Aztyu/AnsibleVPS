@@ -9,6 +9,10 @@ caddy_sablier_module: github.com/sablierapp/sablier-caddy-plugin
 
 domain_name: corentinbeal.fr
 
+# Dossier d'epub servi en statique par Caddy (file_server), pas de conteneur :
+# transmission y deplace les livres (tag). Vit sur le montage rclone /mnt/storagebox.
+books_directory: /mnt/storagebox/media/book
+
 services:
   transmission:
     port: 9091
@@ -49,6 +53,11 @@ services:
     autostop:
       path: /
       names: mealie
+  # Servi par Caddy lui-meme (file_server browse), donc pas de port local.
+  books:
+    root: "{{ books_directory }}"
+    user: cloud
+    password: $2a$14$S2TpnF2a67H2UMx.2Ce5juk/w1dloYBQPmooyPxxdNvO.QkWR8gx.
   fileshare:
     port: 1457
     user: cloud

@@ -193,6 +193,14 @@
     name: caddy
     selection: hold
 
+# Dossier racine du site books (file_server). Il vit sur le montage rclone
+# /mnt/storagebox : sans le montage, file_server renverrait une 404.
+- name: Create books directory
+  ansible.builtin.file:
+    path: "{{ books_directory }}"
+    state: directory
+    mode: '0755'
+
 - name: Copy Caddyfile template
   become: true
   ansible.builtin.template:
@@ -207,8 +215,10 @@
   ansible.builtin.command: "{{ caddy_bin }} validate --config {{ caddypath }} --adapter caddyfile"
   changed_when: false
 
+# Les sites servis en file_server n'ont pas de port local a proteger : on les exclut
+# du loop (avec_dict planterait sur item.value.port non defini).
 - name: Include task for each service
   ansible.builtin.include_tasks: setup-iptables.yml
   vars:
     service_port: "{{ item.value.port }}"
-  with_dict: "{{ services }}"
+  loop: "{{ services | dict2items | rejectattr('value.port', 'undefined') | list }}"
